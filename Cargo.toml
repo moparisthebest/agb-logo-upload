@@ -1,0 +1,19 @@
+[package]
+name = "agb-logo-upload"
+version = "0.1.0"
+edition = "2021"
+description = "Upload a 960x80, up-to-4-color BMP logo to a FunnyPlaying AGB logo screen over USB serial"
+license = "AGPL-3.0-only"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["bmp"] }
+serialport = "4"
+
+[dev-dependencies]
+sha2 = "0.10"
+
+[profile.release]
+lto = true
+strip = true
